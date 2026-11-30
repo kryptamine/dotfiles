@@ -1,9 +1,12 @@
 {
   "zoom": 1,
-  "ui_font": "JetBrainsMono Nerd Font Propo",
+  "ui_font": "JetBrainsMono Nerd Font",
   "sounds": {
     "enabled": true
   },
   "minimum_contrast": 1,
-  "appearance": "dark"
+  "appearance": "dark",
+  "font": "Monaspace Neon",
+  "telemetry": false,
+  "font_size": 18
 }
