@@ -79,9 +79,6 @@ vim.g.maplocalleader = " "
 -- The mail ftplugin maps <LocalLeader>q to quoting, shadowing <leader>q.
 vim.g.no_mail_maps = 1
 
--- Set to true if you have a Nerd Font installed and selected in the terminal
-vim.g.have_nerd_font = true
-
 vim.diagnostic.config({
 	signs = false,
 	underline = {
@@ -89,6 +86,12 @@ vim.diagnostic.config({
 	},
 	float = {
 		source = "if_many",
+	},
+	jump = {
+		-- Open the float after [d/]d
+		on_jump = function(_, bufnr)
+			vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+		end,
 	},
 })
 

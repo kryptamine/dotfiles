@@ -2,15 +2,7 @@ local keymap = vim.keymap
 
 keymap.set("n", "<Esc>", "<cmd>nohlsearch | redrawstatus<CR>")
 
--- Diagnostic keymaps
-keymap.set("n", "[d", function()
-	vim.diagnostic.jump({ count = -1, float = true })
-end, { desc = "Go to previous [D]iagnostic message" })
-
-keymap.set("n", "]d", function()
-	vim.diagnostic.jump({ count = 1, float = true })
-end, { desc = "Go to next [D]iagnostic message" })
-
+-- [d/]d are built-in; diagnostic.config jump.on_jump opens the float
 keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnostic [E]rror messages" })
 
 -- Use <leader><hl> to switch between windows (vertical navigation uses default <C-w>j/k)
