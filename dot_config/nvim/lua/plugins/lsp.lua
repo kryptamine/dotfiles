@@ -2,9 +2,6 @@ local servers = {
 	lua_ls = {
 		settings = {
 			Lua = {
-				diagnostics = {
-					globals = { "vim" },
-				},
 				completion = {
 					callSnippet = "Replace",
 				},
@@ -13,7 +10,6 @@ local servers = {
 	},
 	clangd = {
 		cmd = { "clangd", "--background-index" },
-		single_file_support = true,
 	},
 	tsc = {
 		cmd = function(dispatchers, config)
