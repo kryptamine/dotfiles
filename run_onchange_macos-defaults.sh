@@ -59,3 +59,9 @@ defaults write com.apple.WindowManager EnableTiledWindowMargins -bool false
 
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
 killall Dock Finder
+
+# No Spotlight indexing: Raycast is the launcher, and the indexer took two
+# cores on every build directory. sudo only when indexing is still on.
+if ! mdutil -s / | grep -q 'Indexing disabled'; then
+  sudo mdutil -a -i off
+fi
