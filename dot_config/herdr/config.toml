@@ -8,12 +8,14 @@ name = "terminal"
 [theme.custom]
 accent = "#efd45b"
 panel_bg = "#000000"
-active_row_bg = "#1e1e1e"
+active_row_bg = "#282828"
+# A shade off the panes, so the sidebar reads as its own column
+sidebar_bg = "#0c0c0c"
 # Left unset, it falls back to the background and the sidebar cursor vanishes
 selection_bg = "#555555"
 surface_dim = "#000000"
-surface0 = "#181818"
-surface1 = "#1e1e1e"
+surface0 = "#1e1e1e"
+surface1 = "#282828"
 overlay0 = "#484848"
 overlay1 = "#555555"
 text = "#d2d2cc"
@@ -26,6 +28,12 @@ mauve = "#9e95c7"
 teal = "#96a29c"
 peach = "#cc8c3c"
 
+[ui]
+prompt_new_tab_name = false
+show_agent_labels_on_pane_borders = true
+tab_bar_right = [{ type = "zoom" }, { type = "datetime", format = "%H:%M" }]
+tab_bar_right_separator = " · "
+
 [ui.toast]
 delivery = "off"
 
@@ -34,6 +42,3 @@ rows = [
     ["state_icon", "workspace", "branch", "git_status"],
     [{ token = "$topic", bold = true, dim = false }],
 ]
-
-[ui]
-prompt_new_tab_name = false
