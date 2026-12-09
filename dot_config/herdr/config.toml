@@ -5,6 +5,7 @@ onboarding = false
 [theme]
 name = "terminal"
 
+auto_switch = false
 [theme.custom]
 accent = "#efd45b"
 panel_bg = "#000000"
@@ -35,7 +36,7 @@ tab_bar_right = [{ type = "zoom" }, { type = "datetime", format = "%H:%M" }]
 tab_bar_right_separator = " · "
 
 [ui.toast]
-delivery = "off"
+delivery = "herdr"
 
 [ui.sidebar.spaces]
 rows = [
