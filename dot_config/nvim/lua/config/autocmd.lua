@@ -1,10 +1,9 @@
--- Highlight when yanking (copying) text
---  Try it with `yap` in normal mode
-vim.api.nvim_create_autocmd("TextYankPost", {
-	desc = "Highlight when yanking (copying) text",
+-- Flash the yanked or pasted text
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
+	desc = "Highlight yanked and pasted text",
 	group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
 	callback = function()
-		vim.hl.on_yank()
+		vim.hl.hl_op()
 	end,
 })
 
@@ -54,16 +53,6 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 		vim.api.nvim_set_hl(0, "NormalFloat", { link = "Normal" })
 
 		vim.cmd("highlight Winbar guibg=none")
-	end,
-})
-
--- Check if we need to reload the file when it changed
-vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave", "BufEnter" }, {
-	group = vim.api.nvim_create_augroup("checktime", { clear = true }),
-	callback = function()
-		if vim.o.buftype ~= "nofile" then
-			vim.cmd("checktime")
-		end
 	end,
 })
 

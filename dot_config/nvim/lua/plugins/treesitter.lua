@@ -8,7 +8,6 @@ return {
 			local parsers = {
 				"bash",
 				"c",
-				"diff",
 				"html",
 				"lua",
 				"luadoc",
@@ -60,7 +59,9 @@ return {
 					vim.treesitter.start(buf, language)
 
 					-- enables treesitter based indentation
-					vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+					vim.bo[buf].indentexpr = function()
+						return require("nvim-treesitter").indentexpr()
+					end
 				end,
 			})
 		end,

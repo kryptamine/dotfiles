@@ -79,7 +79,6 @@ local function spawn(cmd, opts)
 				end
 				vim.api.nvim_buf_delete(buf, { force = true })
 			end
-			vim.cmd.checktime()
 			if opts.on_exit then
 				opts.on_exit()
 			end

@@ -1,6 +1,7 @@
 local keymap = vim.keymap
 
-keymap.set("n", "<Esc>", "<cmd>nohlsearch | redrawstatus<CR>")
+-- <C-l> (CTRL-L-default) also clears multicursors
+keymap.set("n", "<Esc>", "<C-l><cmd>redrawstatus<CR>", { remap = true })
 
 -- [d/]d are built-in; diagnostic.config jump.on_jump opens the float
 keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnostic [E]rror messages" })
@@ -9,8 +10,8 @@ keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnosti
 keymap.set("n", "<leader>h", "<C-w><C-h>", { desc = "Move focus to the left window" })
 keymap.set("n", "<leader>l", "<C-w><C-l>", { desc = "Move focus to the right window" })
 
--- Select all
-keymap.set("n", "<C-a>", "gg<S-v>G")
+-- Select all (v_al)
+keymap.set("n", "<C-a>", "val")
 
 -- Better H,J,K,L
 keymap.set("n", "H", "^")
@@ -33,10 +34,21 @@ keymap.set({ "n", "v" }, "<leader>d", [["_d]], { desc = "Delete without yanking"
 keymap.set("v", "J", ":m '>+1<CR>gv=gv", opts)
 keymap.set("v", "K", ":m '<-2<CR>gv=gv", opts)
 
--- Ex mode gross, get it out of here
-keymap.set("n", "Q", "<nop>")
--- Same for record, I never use it and just always get trapped in it
+-- Record, I never use it and just always get trapped in it. q= (multicursor
+-- follow mode) stays reachable.
 keymap.set("n", "q", "<nop>")
+keymap.set("n", "q=", "q=", { desc = "Toggle multicursor follow mode" })
+
+-- Multicursor (:help multicursor). Built in: Q toggles a cursor, {Visual}Q puts
+-- one on each line, zq{motion} at every target (zq* every match), ]C/[C jump
+-- between cursors, gQ restores the last ones.
+keymap.set("n", "<up>", "1Qk", { desc = "Add cursor and move up" })
+keymap.set("n", "<down>", "1Qj", { desc = "Add cursor and move down" })
+-- n/N skip a match
+keymap.set("n", "<leader>n", "1Q*", { desc = "Add cursor and go to next match" })
+keymap.set("n", "<leader>N", "1Q#", { desc = "Add cursor and go to previous match" })
+keymap.set("n", "<left>", "[C", { desc = "Previous cursor" })
+keymap.set("n", "<right>", "]C", { desc = "Next cursor" })
 
 -- Paste options
 keymap.set("v", "p", '"_dP', { desc = "Paste Without Overwriting" })
@@ -61,7 +73,7 @@ end, { noremap = true, expr = true, desc = "Don't Yank Empty Line to Clipboard" 
 -- Incremental selection
 keymap.set({ "n", "x", "o" }, "<C-k>", function()
 	if vim.treesitter.get_parser(nil, nil, { error = false }) then
-		require("vim.treesitter._select").select_parent(vim.v.count1)
+		vim.treesitter.select("parent", vim.v.count1)
 	else
 		vim.lsp.buf.selection_range(vim.v.count1)
 	end
@@ -69,7 +81,7 @@ end, { desc = "Select parent treesitter node or outer incremental lsp selections
 
 keymap.set({ "n", "x", "o" }, "<C-j>", function()
 	if vim.treesitter.get_parser(nil, nil, { error = false }) then
-		require("vim.treesitter._select").select_child(vim.v.count1)
+		vim.treesitter.select("child", vim.v.count1)
 	else
 		vim.lsp.buf.selection_range(-vim.v.count1)
 	end
