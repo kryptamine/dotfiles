@@ -5,16 +5,16 @@ onboarding = false
 [theme]
 name = "terminal"
 
+auto_switch = false
 [theme.custom]
 accent = "#efd45b"
 panel_bg = "#000000"
 active_row_bg = "#282828"
-# A shade off the panes, so the sidebar reads as its own column
-sidebar_bg = "#0c0c0c"
+sidebar_bg = "#000000"
 # Left unset, it falls back to the background and the sidebar cursor vanishes
 selection_bg = "#555555"
 surface_dim = "#000000"
-surface0 = "#1e1e1e"
+surface0 = "#141414"
 surface1 = "#282828"
 overlay0 = "#484848"
 overlay1 = "#555555"
@@ -30,12 +30,13 @@ peach = "#cc8c3c"
 
 [ui]
 prompt_new_tab_name = false
+hide_tab_bar_when_single_tab = true
 show_agent_labels_on_pane_borders = true
 tab_bar_right = [{ type = "zoom" }, { type = "datetime", format = "%H:%M" }]
 tab_bar_right_separator = " · "
 
 [ui.toast]
-delivery = "off"
+delivery = "herdr"
 
 [ui.sidebar.spaces]
 rows = [
