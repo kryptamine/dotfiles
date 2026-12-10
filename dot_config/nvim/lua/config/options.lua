@@ -28,8 +28,6 @@ local options = {
 	cursorline = true,
 	cursorlineopt = "both",
 	scrolloff = 10,
-	-- Keep the scrolloff margin at the end of the file too
-	scrolloffpad = 1,
 
 	foldenable = false,
 
