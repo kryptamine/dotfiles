@@ -10,8 +10,8 @@ keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnosti
 keymap.set("n", "<leader>h", "<C-w><C-h>", { desc = "Move focus to the left window" })
 keymap.set("n", "<leader>l", "<C-w><C-l>", { desc = "Move focus to the right window" })
 
--- Select all
-keymap.set("n", "<C-a>", "gg<S-v>G")
+-- Select all (v_al)
+keymap.set("n", "<C-a>", "val")
 
 -- Better H,J,K,L
 keymap.set("n", "H", "^")

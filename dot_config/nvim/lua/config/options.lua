@@ -28,6 +28,8 @@ local options = {
 	cursorline = true,
 	cursorlineopt = "both",
 	scrolloff = 10,
+	-- Keep the scrolloff margin at the end of the file too
+	scrolloffpad = 1,
 
 	foldenable = false,
 
@@ -66,6 +68,8 @@ for k, v in pairs(options) do
 end
 
 vim.opt.wildignore:append({ "*/node_modules/*" })
+-- ui2 keeps a message in the msg window for 4s by default
+vim.opt.messagesopt:append("timeout:3000")
 
 -- What mason's setup() would do, without loading mason on startup. Skipped
 -- when fish already put it on PATH.
