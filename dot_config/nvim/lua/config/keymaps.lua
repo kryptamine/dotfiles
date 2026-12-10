@@ -73,7 +73,7 @@ end, { noremap = true, expr = true, desc = "Don't Yank Empty Line to Clipboard" 
 -- Incremental selection
 keymap.set({ "n", "x", "o" }, "<C-k>", function()
 	if vim.treesitter.get_parser(nil, nil, { error = false }) then
-		require("vim.treesitter._select").select_parent(vim.v.count1)
+		vim.treesitter.select("parent", vim.v.count1)
 	else
 		vim.lsp.buf.selection_range(vim.v.count1)
 	end
@@ -81,7 +81,7 @@ end, { desc = "Select parent treesitter node or outer incremental lsp selections
 
 keymap.set({ "n", "x", "o" }, "<C-j>", function()
 	if vim.treesitter.get_parser(nil, nil, { error = false }) then
-		require("vim.treesitter._select").select_child(vim.v.count1)
+		vim.treesitter.select("child", vim.v.count1)
 	else
 		vim.lsp.buf.selection_range(-vim.v.count1)
 	end

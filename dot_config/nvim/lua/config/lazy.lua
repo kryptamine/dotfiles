@@ -26,15 +26,16 @@ require("lazy").setup({
 	change_detection = { enabled = false },
 	performance = {
 		rtp = {
-			-- netrw is replaced by oil.
+			-- Oil replaces the built-in directory browser (dir.lua) and netrw.
 			disabled_plugins = {
+				"dir",
 				"gzip",
 				"matchit",
 				"netrwPlugin",
 				"tarPlugin",
 				"tohtml",
 				"tutor",
-				"zipPlugin",
+				"zip",
 			},
 		},
 	},
