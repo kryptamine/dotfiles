@@ -25,6 +25,14 @@ local opts = {
 		-- the other pickers and shell fzf
 		hl.FzfLuaLivePrompt = { fg = c.fg }
 		hl.FzfLuaFzfQuery = { fg = c.fg }
+		-- Statusline mode colors (slimline.lua): yellow like the prompt's ❯,
+		-- insert green, visual wisteria, replace red, command niagara
+		hl.StatusModeNormal = { fg = c.yellow }
+		hl.StatusModeInsert = { fg = c.green }
+		hl.StatusModeVisual = { fg = c.wisteria }
+		hl.StatusModeReplace = { fg = c.red }
+		hl.StatusModeCommand = { fg = c.niagara }
+		hl.StatusModeOther = { fg = c.brown }
 	end,
 }
 
