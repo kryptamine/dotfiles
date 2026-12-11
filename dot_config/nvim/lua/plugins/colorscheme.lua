@@ -17,6 +17,14 @@ local opts = {
 	},
 	on_highlights = function(hl, c)
 		hl["@punctuation.delimiter.jsdoc"] = { fg = c.green }
+		-- Float titles as yellow text on the border, like oil's, instead of
+		-- black-on-yellow blocks
+		hl.FzfLuaTitle = { fg = c.yellow, bg = c.bg }
+		hl.FzfLuaPreviewTitle = { fg = c.yellow, bg = c.bg }
+		-- The query in live pickers (grep) is pink by default; plain text as in
+		-- the other pickers and shell fzf
+		hl.FzfLuaLivePrompt = { fg = c.fg }
+		hl.FzfLuaFzfQuery = { fg = c.fg }
 	end,
 }
 
