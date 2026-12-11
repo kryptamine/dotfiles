@@ -71,7 +71,7 @@ vim.api.nvim_create_autocmd("FileType", {
 	group = vim.api.nvim_create_augroup("quickfix_close", { clear = true }),
 	pattern = "qf",
 	callback = function(args)
-		vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = args.buf, desc = "Close quickfix list" })
+		vim.keymap.set("n", "q", "<cmd>close<cr>", { buf = args.buf, desc = "Close quickfix list" })
 	end,
 })
 
