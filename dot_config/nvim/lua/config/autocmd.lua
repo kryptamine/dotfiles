@@ -55,8 +55,8 @@ vim.api.nvim_create_autocmd("User", {
 vim.api.nvim_create_autocmd("ColorScheme", {
 	callback = function()
 		vim.api.nvim_set_hl(0, "NormalFloat", { link = "Normal" })
-
-		vim.cmd("highlight Winbar guibg=none")
+		-- :highlight merges, nvim_set_hl would drop the theme's other attributes
+		vim.cmd.highlight({ "WinBar", "guibg=NONE" })
 	end,
 })
 
