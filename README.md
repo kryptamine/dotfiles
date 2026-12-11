@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="dot_config/nvim/images/preview-1.png" alt="Neovim with the gruber-darker-renaissance theme">
+  <img src="banner.png" alt="dotfiles: Neovim, Ghostty, fish, Starship, herdr, lazygit, kanata, Claude Code">
 </p>
 
 <h1 align="center">dotfiles</h1>
