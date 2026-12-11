@@ -1,3 +1,17 @@
+vim.pack.add({
+	{ src = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects", version = "main" },
+})
+
+require("nvim-treesitter-textobjects").setup({
+	select = {
+		lookahead = true,
+		selection_modes = {
+			["@function.outer"] = "V",
+			["@class.outer"] = "V",
+		},
+	},
+})
+
 local function select(target)
 	return function()
 		require("nvim-treesitter-textobjects.select").select_textobject(target, "textobjects")
@@ -34,46 +48,24 @@ local function movep(target, locals)
 	return move(target, true, locals)
 end
 
-local function makemap(lhs, rhs, modes, opts)
-	opts = opts or {}
-	opts.mode = {}
-	for i = 1, #modes do
-		opts.mode[i] = modes:sub(i, i)
-	end
-	opts[1] = lhs
-	opts[2] = rhs
-	return opts
+local function map(modes, lhs, rhs)
+	vim.keymap.set(vim.split(modes, ""), lhs, rhs)
 end
 
-return {
-	"nvim-treesitter/nvim-treesitter-textobjects",
-	branch = "main",
-	keys = {
-		-- Select
-		makemap("af", select("@function.outer"), "ox"),
-		makemap("if", select("@function.inner"), "ox"),
-		makemap("ac", select("@class.outer"), "ox"),
-		makemap("ic", select("@class.inner"), "ox"),
-		makemap("aa", select("@parameter.outer"), "ox"),
-		makemap("ia", select("@parameter.inner"), "ox"),
-		-- Swap
-		makemap("]a", swapn("@parameter.inner"), "n"),
-		makemap("[a", swapp("@parameter.inner"), "n"),
-		-- Move
-		makemap("]f", moven("@function.outer"), "nxo"),
-		makemap("[f", movep("@function.outer"), "nxo"),
-		makemap("]c", moven("@class.outer"), "nxo"),
-		makemap("[c", movep("@class.outer"), "nxo"),
-		makemap("]s", moven("@local.scope", "locals"), "nxo"),
-		makemap("[s", movep("@local.scope", "locals"), "nxo"),
-	},
-	opts = {
-		select = {
-			lookahead = true,
-			selection_modes = {
-				["@function.outer"] = "V",
-				["@class.outer"] = "V",
-			},
-		},
-	},
-}
+-- Select
+map("ox", "af", select("@function.outer"))
+map("ox", "if", select("@function.inner"))
+map("ox", "ac", select("@class.outer"))
+map("ox", "ic", select("@class.inner"))
+map("ox", "aa", select("@parameter.outer"))
+map("ox", "ia", select("@parameter.inner"))
+-- Swap
+map("n", "]a", swapn("@parameter.inner"))
+map("n", "[a", swapp("@parameter.inner"))
+-- Move
+map("nxo", "]f", moven("@function.outer"))
+map("nxo", "[f", movep("@function.outer"))
+map("nxo", "]c", moven("@class.outer"))
+map("nxo", "[c", movep("@class.outer"))
+map("nxo", "]s", moven("@local.scope", "locals"))
+map("nxo", "[s", movep("@local.scope", "locals"))
