@@ -1,3 +1,6 @@
+-- Byte-compile and cache Lua modules (off by default)
+vim.loader.enable()
+
 require("config.options")
 require("config.keymaps")
 require("config.autocmd")
