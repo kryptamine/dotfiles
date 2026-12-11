@@ -69,10 +69,35 @@ end
 vim.lsp.enable(vim.tbl_keys(servers))
 
 -- Servers run from mason's bin dir, which options.lua puts on PATH; mason only
--- installs or updates them, via :MasonToolsInstall.
-require("mason").setup()
-require("mason-lspconfig").setup({ automatic_enable = false })
-require("mason-tool-installer").setup({
-	ensure_installed = vim.list_extend(vim.tbl_keys(servers), tools),
-	run_on_start = false,
-})
+-- installs or updates them, so it is set up on the first of its commands
+-- instead of on every startup.
+local mason_commands = {
+	-- mason.nvim's, created by its setup()
+	"Mason",
+	"MasonInstall",
+	"MasonUninstall",
+	"MasonUninstallAll",
+	"MasonUpdate",
+	"MasonLog",
+	-- mason-tool-installer's, created by its plugin/ file and shadowed here
+	"MasonToolsInstall",
+	"MasonToolsInstallSync",
+	"MasonToolsUpdate",
+	"MasonToolsUpdateSync",
+	"MasonToolsClean",
+}
+for _, name in ipairs(mason_commands) do
+	vim.api.nvim_create_user_command(name, function(cmd)
+		for _, stub in ipairs(mason_commands) do
+			pcall(vim.api.nvim_del_user_command, stub)
+		end
+		require("mason").setup()
+		require("mason-lspconfig").setup({ automatic_enable = false })
+		require("mason-tool-installer").setup({
+			ensure_installed = vim.list_extend(vim.tbl_keys(servers), tools),
+			run_on_start = false,
+		})
+		vim.cmd.runtime("plugin/mason-tool-installer.lua")
+		vim.cmd({ cmd = name, args = cmd.fargs, bang = cmd.bang })
+	end, { nargs = "*", bang = true, desc = "Set up mason and run :" .. name })
+end
