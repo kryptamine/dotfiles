@@ -2,8 +2,6 @@
   <img src="banner.png" alt="dotfiles: Neovim, Ghostty, fish, Starship, herdr, lazygit, kanata, Claude Code">
 </p>
 
-<h1 align="center">dotfiles</h1>
-
 <p align="center">My macOS dotfiles, managed with <a href="https://www.chezmoi.io/">chezmoi</a>.</p>
 
 ## What's inside
