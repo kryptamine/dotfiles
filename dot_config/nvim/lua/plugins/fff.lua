@@ -4,6 +4,7 @@ vim.pack.add({ "https://github.com/dmtrKovalenko/fff.nvim" })
 require("fff").setup({
 	title = "Find Files",
 	prompt = "❯ ",
+	-- List-only float size, shared with oil (see oil.lua)
 	layout = {
 		width = 0.5,
 		height = 0.6,

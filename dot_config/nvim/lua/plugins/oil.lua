@@ -24,15 +24,28 @@ oil.setup({
 		end,
 	},
 	float = {
-		-- Padding around the floating window
-		padding = 10,
-		max_width = 80,
-		max_height = 0,
+		-- Same size as the fff picker: list-only floats are 50%x60%, pickers
+		-- with a preview (fzf-lua) 80%x80%
+		padding = 2,
+		max_width = 0.5,
+		max_height = 0.6,
 		border = "single",
 		win_options = {
 			wrap = true,
 			winblend = 0,
+			-- A directory listing needs no line numbers
+			number = false,
+			relativenumber = false,
 		},
+		-- Centered title, like the fzf-lua pickers
+		-- The window opens untitled and oil sets the path title right after;
+		-- a placeholder title is needed for nvim to accept title_pos, which
+		-- then survives oil's update
+		override = function(conf)
+			conf.title = conf.title or " "
+			conf.title_pos = "center"
+			return conf
+		end,
 	},
 	confirmation = {
 		border = "single",
