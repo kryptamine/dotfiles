@@ -55,6 +55,7 @@ set -gx MANROFFOPT -c
 set -gx HOMEBREW_PREFIX /opt/homebrew
 set -gx HOMEBREW_CELLAR /opt/homebrew/Cellar
 set -gx HOMEBREW_REPOSITORY /opt/homebrew
+set -gx HOMEBREW_NO_ENV_HINTS 1
 fish_add_path -g -m -P /opt/homebrew/bin /opt/homebrew/sbin
 if test -n "$MANPATH"
     set -gx MANPATH (string replace -r '^:*(.*?):*$' ':$1' -- "$MANPATH")
