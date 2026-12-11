@@ -14,6 +14,10 @@ local filetypes = {
 -- minified files out).
 vim.pack.add({ "https://github.com/brenoprata10/nvim-highlight-colors" })
 
+-- The plugin draws the colors, also in css where cssls would add its own
+-- documentColor highlights on top (on by default since 0.12).
+vim.lsp.document_color.enable(false)
+
 require("nvim-highlight-colors").setup({
 	render = "virtual",
 	virtual_symbol = "●",

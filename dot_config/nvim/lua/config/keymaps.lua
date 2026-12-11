@@ -19,7 +19,7 @@ keymap.set("n", "J", "}")
 keymap.set("n", "K", "{")
 keymap.set("n", "L", "$")
 
-local opts = { noremap = true, silent = true }
+local opts = { silent = true }
 
 -- save buffer
 keymap.set("n", "<leader>w", "<cmd>w<cr>", { desc = "Save current buffer" })
@@ -58,7 +58,7 @@ keymap.set("n", "c", '"_c')
 keymap.set("x", "c", '"_c')
 
 -- Open quickfixlist
-keymap.set("n", "<leader>x", ":copen<CR>", opts)
+keymap.set("n", "<leader>x", "<cmd>copen<cr>", { desc = "Open quickfix list" })
 
 -- Deleting without yanking empty line
 keymap.set("n", "dd", function()

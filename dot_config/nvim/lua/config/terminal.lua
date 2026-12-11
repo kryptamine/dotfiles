@@ -120,8 +120,8 @@ local function toggle_shell()
 		end
 		esc_timer:start(200, 0, function() end)
 		return "<esc>"
-	end, { buffer = shell.buf, expr = true, desc = "Double escape to normal mode" })
-	vim.keymap.set("n", "q", toggle_shell, { buffer = shell.buf, desc = "Hide Terminal" })
+	end, { buf = shell.buf, expr = true, desc = "Double escape to normal mode" })
+	vim.keymap.set("n", "q", toggle_shell, { buf = shell.buf, desc = "Hide Terminal" })
 end
 
 vim.keymap.set({ "n", "t" }, "<c-t>", toggle_shell, { desc = "Toggle Terminal" })

@@ -1,77 +1,84 @@
 vim.pack.add({ "https://github.com/ibhagwan/fzf-lua" })
 
-local fzf = require("fzf-lua")
-
-fzf.setup({
-	-- Mirrors the Snacks picker "default" layout these mappings used to
-	-- open: 80% float, prompt on top, preview on the right half, and a
-	-- stacked layout once the editor is narrower than 120 columns.
-	winopts = {
-		width = 0.8,
-		height = 0.8,
-		row = 0.5,
-		col = 0.5,
-		border = "single",
-		title_pos = "center",
-		preview = {
+-- Loaded on the first picker instead of at startup (~10ms).
+local fzf
+local function get()
+	if fzf then
+		return fzf
+	end
+	fzf = require("fzf-lua")
+	fzf.setup({
+		-- Mirrors the Snacks picker "default" layout these mappings used to
+		-- open: 80% float, prompt on top, preview on the right half, and a
+		-- stacked layout once the editor is narrower than 120 columns.
+		winopts = {
+			width = 0.8,
+			height = 0.8,
+			row = 0.5,
+			col = 0.5,
 			border = "single",
-			layout = "flex",
-			-- Compared against the picker width, not the editor's: 95 is
-			-- 80% of 120 columns.
-			flip_columns = 95,
-			horizontal = "right:50%",
-			vertical = "down:40%",
 			title_pos = "center",
-			scrollbar = false,
+			preview = {
+				border = "single",
+				layout = "flex",
+				-- Compared against the picker width, not the editor's: 95 is
+				-- 80% of 120 columns.
+				flip_columns = 95,
+				horizontal = "right:50%",
+				vertical = "down:40%",
+				title_pos = "center",
+				scrollbar = false,
+			},
 		},
-	},
-	fzf_opts = {
-		["--layout"] = "reverse",
-		-- Match count at the end of the prompt line with a rule under it,
-		-- like the Snacks input window.
-		["--info"] = "inline-right",
-		["--input-border"] = "bottom",
-	},
-	fzf_colors = {
-		true,
-		["input-border"] = { "fg", "FzfLuaBorder" },
-		["separator"] = { "fg", "FzfLuaBorder" },
-	},
-	defaults = {
-		file_icons = "mini",
-		-- File name ahead of its directory, so long paths never push the
-		-- name out of the list window.
-		formatter = "path.filename_first",
-	},
-	keymap = {
-		builtin = {
+		fzf_opts = {
+			["--layout"] = "reverse",
+			-- Match count at the end of the prompt line with a rule under it,
+			-- like the Snacks input window.
+			["--info"] = "inline-right",
+			["--input-border"] = "bottom",
+		},
+		fzf_colors = {
 			true,
-			["<C-f>"] = "preview-page-down",
-			["<C-b>"] = "preview-page-up",
+			["input-border"] = { "fg", "FzfLuaBorder" },
+			["separator"] = { "fg", "FzfLuaBorder" },
 		},
-		fzf = {
-			true,
-			["ctrl-d"] = "half-page-down",
-			["ctrl-u"] = "half-page-up",
-			["ctrl-q"] = "select-all+accept",
+		defaults = {
+			file_icons = "mini",
+			-- File name ahead of its directory, so long paths never push the
+			-- name out of the list window.
+			formatter = "path.filename_first",
 		},
-	},
-	grep = {
-		hidden = true,
-		-- The stock flags plus a .git exclude, which `hidden` otherwise
-		-- drags into the results.
-		rg_opts = "--column --line-number --no-heading --color=always --smart-case "
-			.. "--max-columns=4096 -g '!.git' -e",
-	},
-	lsp = {
-		jump1 = true,
-		ignore_current_line = true,
-	},
-})
+		keymap = {
+			builtin = {
+				true,
+				["<C-f>"] = "preview-page-down",
+				["<C-b>"] = "preview-page-up",
+			},
+			fzf = {
+				true,
+				["ctrl-d"] = "half-page-down",
+				["ctrl-u"] = "half-page-up",
+				["ctrl-q"] = "select-all+accept",
+			},
+		},
+		grep = {
+			hidden = true,
+			-- The stock flags plus a .git exclude, which `hidden` otherwise
+			-- drags into the results.
+			rg_opts = "--column --line-number --no-heading --color=always --smart-case "
+				.. "--max-columns=4096 -g '!.git' -e",
+		},
+		lsp = {
+			jump1 = true,
+			ignore_current_line = true,
+		},
+	})
+	return fzf
+end
 
 local function map(mode, lhs, picker, desc, opts)
 	vim.keymap.set(mode, lhs, function()
-		fzf[picker]()
+		get()[picker]()
 	end, vim.tbl_extend("force", { desc = desc }, opts or {}))
 end
 
