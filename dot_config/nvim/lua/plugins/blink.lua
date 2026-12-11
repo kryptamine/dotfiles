@@ -1,5 +1,8 @@
+-- v2 (unreleased, main). The fuzzy matcher is built with cargo by the build
+-- hook in config/pack.lua: v2 has no prebuilt binaries for main.
 vim.pack.add({
-	{ src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1") },
+	"https://github.com/saghen/blink.lib",
+	{ src = "https://github.com/saghen/blink.cmp", version = "main" },
 })
 
 require("blink.cmp").setup({
@@ -38,6 +41,10 @@ require("blink.cmp").setup({
 				enabled = false,
 			},
 		},
+		documentation = {
+			auto_show = true,
+			auto_show_delay_ms = 300,
+		},
 		menu = {
 			border = "single",
 			scrolloff = 1,
@@ -48,7 +55,28 @@ require("blink.cmp").setup({
 					{ "label", "label_description" },
 					{ "kind" },
 				},
+				-- Icons and colors from mini.icons, as in oil and fzf-lua
+				components = {
+					kind_icon = {
+						text = function(ctx)
+							return (require("mini.icons").get("lsp", ctx.kind))
+						end,
+						highlight = function(ctx)
+							local _, hl = require("mini.icons").get("lsp", ctx.kind)
+							return hl
+						end,
+					},
+					kind = {
+						highlight = function(ctx)
+							local _, hl = require("mini.icons").get("lsp", ctx.kind)
+							return hl
+						end,
+					},
+				},
 			},
 		},
+	},
+	signature = {
+		enabled = true,
 	},
 })
