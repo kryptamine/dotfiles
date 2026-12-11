@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="banner.png" alt="dotfiles banner">
+  <img src="dot_config/nvim/images/preview-1.png" alt="Neovim with the gruber-darker-renaissance theme">
 </p>
 
 <h1 align="center">dotfiles</h1>
@@ -13,7 +13,7 @@
 - **ghostty** terminal
 - **herdr** agent multiplexer
 - **lazygit**, **gh** CLI
-- **karabiner** key remaps
+- **kanata** key remaps
 - **starship** prompt
 - **wallpaper**, set on every display by a `run_onchange` script
 - **Brewfile** with all packages (brew, casks, go tools)

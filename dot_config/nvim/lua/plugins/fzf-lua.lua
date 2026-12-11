@@ -18,6 +18,10 @@ local function get()
 			col = 0.5,
 			border = "single",
 			title_pos = "center",
+			-- No gray "h"/"i" chips after the title for hidden/ignored toggles
+			title_flags = false,
+			-- The backdrop dims with black, a no-op on the theme's black background
+			backdrop = false,
 			preview = {
 				border = "single",
 				layout = "flex",
@@ -47,6 +51,8 @@ local function get()
 			-- File name ahead of its directory, so long paths never push the
 			-- name out of the list window.
 			formatter = "path.filename_first",
+			-- Same prompt as starship and fff
+			prompt = "❯ ",
 		},
 		keymap = {
 			builtin = {
@@ -63,9 +69,15 @@ local function get()
 		},
 		grep = {
 			hidden = true,
+			prompt = "❯ ",
 			-- The stock flags plus a .git exclude, which `hidden` otherwise
-			-- drags into the results.
+			-- drags into the results. fzf-lua blanks RIPGREP_CONFIG_PATH, so
+			-- the palette colors from ripgrep/config are repeated here: paths
+			-- niagara, line and column gray, matches yellow, nothing bold.
 			rg_opts = "--column --line-number --no-heading --color=always --smart-case "
+				.. "--colors=path:fg:0x9f,0xb2,0xd6 --colors=path:style:nobold "
+				.. "--colors=line:fg:0x8c,0x8c,0x8c --colors=column:fg:0x8c,0x8c,0x8c "
+				.. "--colors=match:fg:0xef,0xd4,0x5b --colors=match:style:nobold "
 				.. "--max-columns=4096 -g '!.git' -e",
 		},
 		lsp = {
