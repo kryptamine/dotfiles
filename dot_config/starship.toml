@@ -39,9 +39,23 @@ style = "wisteria"
 [git_state]
 style = "brown"
 
-# Only the branch: per-file counts aren't worth the prompt space
+# No per-file counts, just a dot per kind of change, colored like the git
+# signs in nvim and eza: staged green, modified yellow, deleted red, untracked
+# gray; ahead/behind arrows in gray
 [git_status]
-disabled = true
+format = "([$all_status$ahead_behind]($style) )"
+style = "gray"
+conflicted = "[=](red)"
+stashed = ""
+staged = "[•](green)"
+modified = "[•](yellow)"
+renamed = "[•](yellow)"
+typechanged = "[•](yellow)"
+deleted = "[•](red)"
+untracked = "[•](gray)"
+ahead = "⇡"
+behind = "⇣"
+diverged = "⇕"
 
 [cmd_duration]
 min_time = 3000
