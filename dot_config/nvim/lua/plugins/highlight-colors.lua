@@ -9,19 +9,15 @@ local filetypes = {
 	"lua",
 }
 
-return {
-	"brenoprata10/nvim-highlight-colors",
-	-- the plugin rescans the buffer on every TextChanged, so only load it where
-	-- colors actually appear; "bigfile" never matches, which keeps minified files out
-	ft = filetypes,
-	config = function()
-		require("nvim-highlight-colors").setup({
-			render = "virtual",
-			virtual_symbol = "●",
-			-- once loaded, its autocmds are global: skip buffers of other filetypes
-			exclude_buffer = function(buf)
-				return not vim.tbl_contains(filetypes, vim.bo[buf].filetype)
-			end,
-		})
+-- It rescans the buffer on every TextChanged, so exclude_buffer keeps it to
+-- buffers where colors actually appear ("bigfile" never matches, which keeps
+-- minified files out).
+vim.pack.add({ "https://github.com/brenoprata10/nvim-highlight-colors" })
+
+require("nvim-highlight-colors").setup({
+	render = "virtual",
+	virtual_symbol = "●",
+	exclude_buffer = function(buf)
+		return not vim.tbl_contains(filetypes, vim.bo[buf].filetype)
 	end,
-}
+})

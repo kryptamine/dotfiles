@@ -9,7 +9,7 @@
 ## What's inside
 
 - **fish** shell: zoxide, fzf.fish, git abbreviations
-- **neovim** config (lazy.nvim)
+- **neovim** config (built-in `vim.pack`)
 - **ghostty** terminal
 - **herdr** agent multiplexer
 - **lazygit**, **gh** CLI
@@ -58,7 +58,7 @@
    git config core.hooksPath .githooks
    ```
 
-7. Open `nvim`: lazy.nvim installs plugins on first launch. Then run `:MasonToolsInstall` once to install LSP servers and formatters; mason doesn't load on startup, so it won't install them by itself.
+7. Open `nvim`: `vim.pack` installs plugins on first launch at the revisions in `nvim-pack-lock.json`. Then run `:MasonToolsInstall` once to install LSP servers and formatters; mason doesn't install them on startup by itself.
 
 ## Day-to-day
 

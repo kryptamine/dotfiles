@@ -1,11 +1,3 @@
-return {
-	{
-		"folke/lazydev.nvim",
-		ft = "lua",
-		opts = {
-			library = {
-				{ path = "lazy.nvim", words = { "LazyVim" } },
-			},
-		},
-	},
-}
+vim.pack.add({ "https://github.com/folke/lazydev.nvim" })
+
+require("lazydev").setup()

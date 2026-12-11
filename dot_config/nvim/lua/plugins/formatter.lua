@@ -34,9 +34,6 @@ for _, lang in ipairs(prettier_langs) do
 	options.formatters_by_ft[lang] = { "prettierd" }
 end
 
-return {
-	"stevearc/conform.nvim",
-	event = "BufWritePre",
-	cmd = "ConformInfo",
-	opts = options,
-}
+vim.pack.add({ "https://github.com/stevearc/conform.nvim" })
+
+require("conform").setup(options)
