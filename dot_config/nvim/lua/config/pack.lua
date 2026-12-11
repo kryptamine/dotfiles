@@ -20,6 +20,15 @@ local builds = {
 			require("nvim-treesitter").update()
 		end
 	end,
+	["blink.cmp"] = function()
+		-- After an update the old version is still in package.loaded.
+		for name in pairs(package.loaded) do
+			if name:match("^blink%.") then
+				package.loaded[name] = nil
+			end
+		end
+		require("blink.cmp").build():pwait()
+	end,
 	["fff.nvim"] = function()
 		require("fff.download").download_or_build_binary()
 	end,
