@@ -29,19 +29,23 @@ vim.api.nvim_create_autocmd("User", {
 		for _, action in ipairs(args.data.actions) do
 			if action.type == "delete" then
 				local _, path = require("oil.util").parse_url(action.url)
-				local bufnr = vim.fn.bufnr(path)
-
-				if bufnr ~= -1 then
-					-- Move windows off the buffer first so wiping it keeps the layout.
-					for _, win in ipairs(vim.fn.win_findbuf(bufnr)) do
-						vim.api.nvim_win_call(win, function()
-							vim.cmd.bprevious()
-							if vim.api.nvim_get_current_buf() == bufnr then
-								vim.cmd.enew()
-							end
-						end)
+				path = vim.fs.normalize(path)
+				-- Exact name, or anything inside a deleted directory. bufnr()
+				-- would match the path as a pattern and could hit another buffer.
+				for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
+					local name = vim.api.nvim_buf_get_name(bufnr)
+					if name ~= "" and (name == path or vim.startswith(name, path .. "/")) then
+						-- Move windows off the buffer first so wiping it keeps the layout.
+						for _, win in ipairs(vim.fn.win_findbuf(bufnr)) do
+							vim.api.nvim_win_call(win, function()
+								vim.cmd.bprevious()
+								if vim.api.nvim_get_current_buf() == bufnr then
+									vim.cmd.enew()
+								end
+							end)
+						end
+						vim.cmd.bwipeout({ bufnr, bang = true })
 					end
-					vim.cmd.bwipeout({ bufnr, bang = true })
 				end
 			end
 		end
