@@ -4,10 +4,10 @@ gui:
   showBottomLine: false
   # Copied from gruber-darker-renaissance extras/; copy it again after a palette change.
   theme:
-    activeBorderColor: ["#efd45b", bold]
+    activeBorderColor: ["#efd45b"]
     # Panel titles take the border color, so this stays a readable gray
     inactiveBorderColor: ["#555555"]
-    searchingActiveBorderColor: ["#9fb2d6", bold]
+    searchingActiveBorderColor: ["#9fb2d6"]
     optionsTextColor: ["#9fb2d6"]
     selectedLineBgColor: ["#1e1e1e"]
     inactiveViewSelectedLineBgColor: ["#181818"]
