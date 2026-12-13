@@ -56,7 +56,7 @@
    git config core.hooksPath .githooks
    ```
 
-7. Open `nvim`: `vim.pack` installs plugins on first launch at the revisions in `nvim-pack-lock.json`. Then run `:MasonToolsInstall` once to install LSP servers and formatters; mason doesn't install them on startup by itself.
+7. Open `nvim`: `vim.pack` installs plugins on first launch at the revisions in `nvim-pack-lock.json`. LSP servers and formatters are already installed by the Brewfile and, for the node-based ones, by `npm install` from `~/.local/share/nvim/lsp-servers/package.json` (needs node: `n lts`); `rust-analyzer` comes from `rustup component add rust-analyzer`, `clangd` from the Xcode command line tools.
 
 ## Day-to-day
 

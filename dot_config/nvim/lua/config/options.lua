@@ -69,13 +69,6 @@ vim.opt.wildignore:append({ "*/node_modules/*" })
 -- ui2 keeps a message in the msg window for 4s by default
 vim.opt.messagesopt:append("timeout:3000")
 
--- What mason's setup() would do, without loading mason on startup. Skipped
--- when fish already put it on PATH.
-local mason_bin = vim.fs.joinpath(vim.fn.stdpath("data"), "mason", "bin")
-if not vim.tbl_contains(vim.split(vim.env.PATH, ":"), mason_bin) then
-	vim.env.PATH = mason_bin .. ":" .. vim.env.PATH
-end
-
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 -- The mail ftplugin maps <LocalLeader>q to quoting, shadowing <leader>q.
