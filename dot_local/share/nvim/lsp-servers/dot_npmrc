@@ -1,0 +1,5 @@
+# Versions are pinned in package.json itself.
+package-lock=false
+save-exact=true
+fund=false
+audit=false

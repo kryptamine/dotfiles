@@ -3,11 +3,6 @@
 --    The binaries come from ~/.Brewfile, the node-based ones from
 --    lsp-servers/package.json in the data dir. See `:help lsp-config`, `:lsp`.
 
--- Only nvim has it on PATH: the directory also holds the bins of every
--- dependency. conform finds prettierd here too.
-local node_bin = vim.fs.joinpath(vim.fn.stdpath("data"), "lsp-servers/node_modules/.bin")
-vim.env.PATH = node_bin .. ":" .. vim.env.PATH
-
 local servers = {}
 for _, file in ipairs(vim.fn.globpath(vim.fn.stdpath("config"), "lsp/*.lua", false, true)) do
 	servers[#servers + 1] = vim.fn.fnamemodify(file, ":t:r")

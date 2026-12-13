@@ -1,20 +1,5 @@
 local lockfiles = { "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "bun.lockb", "bun.lock" }
 
-local config_files = {
-	".eslintrc",
-	".eslintrc.js",
-	".eslintrc.cjs",
-	".eslintrc.yaml",
-	".eslintrc.yml",
-	".eslintrc.json",
-	"eslint.config.js",
-	"eslint.config.mjs",
-	"eslint.config.cjs",
-	"eslint.config.ts",
-	"eslint.config.mts",
-	"eslint.config.cts",
-}
-
 return {
 	cmd = { "vscode-eslint-language-server", "--stdio" },
 	filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact", "vue", "svelte", "astro" },
@@ -25,7 +10,9 @@ return {
 		end
 		local root = vim.fs.root(bufnr, { lockfiles, ".git" }) or vim.fn.getcwd()
 		-- Only start in projects that have an ESLint config.
-		local has_config = vim.fs.find(config_files, {
+		local has_config = vim.fs.find(function(name)
+			return vim.startswith(name, ".eslintrc") or vim.startswith(name, "eslint.config.")
+		end, {
 			path = vim.api.nvim_buf_get_name(bufnr),
 			type = "file",
 			limit = 1,

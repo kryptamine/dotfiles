@@ -6,22 +6,14 @@ function lsp-update --description "Update every LSP server and formatter nvim us
     # rust-analyzer is a component of the toolchain.
     command -q rustup; and rustup update
 
-    # The node-based ones are pinned: raise each pin to the latest version,
-    # then install. package.json is a symlink into the chezmoi repo, so it is
-    # written in place.
-    set -l dir ~/.local/share/nvim/lsp-servers
-    set -l manifest (path resolve $dir/package.json)
-    for name in (jq -r '.dependencies | keys[]' $manifest)
-        set -l latest (npm view $name version)
-        or return
-        set -l updated (jq --arg name $name --arg latest $latest '.dependencies[$name] = $latest' $manifest | string collect)
-        or return
-        printf '%s\n' $updated >$manifest
-    end
-    npm install --no-package-lock --no-fund --no-audit --prefix $dir
+    # The node-based ones are pinned: installing @latest raises the pins in
+    # package.json, a symlink into the chezmoi repo.
+    set -l manifest ~/.local/share/nvim/lsp-servers/package.json
+    npm install --prefix (path dirname $manifest) (jq -r '.dependencies | keys[] + "@latest"' $manifest)
     or return
 
-    if not git -C (path dirname $manifest) diff --quiet -- $manifest
-        echo "lsp-update: pins changed, commit $manifest"
+    set -l source (path resolve $manifest)
+    if not git -C (path dirname $source) diff --quiet -- $source
+        echo "lsp-update: pins changed, commit $source"
     end
 end

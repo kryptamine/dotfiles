@@ -8,8 +8,8 @@
 dir="$HOME/.local/share/nvim/lsp-servers"
 
 if ! command -v npm >/dev/null; then
-  echo "npm not found, skipping LSP servers. Install node (n lts), then: npm install --no-package-lock --prefix $dir" >&2
+  echo "npm not found, skipping LSP servers. Install node (n lts), then: npm install --prefix $dir" >&2
   exit 0
 fi
 
-npm install --no-package-lock --no-fund --no-audit --prefix "$dir"
+npm install --prefix "$dir"
