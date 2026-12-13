@@ -19,6 +19,7 @@ claude-hud ignores a symlinked config (it opens it with `O_NOFOLLOW`), so `dot_c
 ## Packages and plugins
 
 - New tool: add it to `dot_Brewfile`; `run_onchange_install-packages.sh.tmpl` reruns `brew bundle` when the Brewfile changes.
+- New LSP server: add `dot_config/nvim/lsp/<name>.lua` (a `vim.lsp.Config` with `cmd`, `filetypes`, `root_markers`; the file's presence enables it) and its binary to `dot_Brewfile`, or for an npm package to `dot_local/share/nvim/lsp-servers/package.json` with version `*` (`typescript` stays `>=7`: its LSP mode starts there, and under `*` prettierd's peer range drags it down to 6; brew's node-based formulae pull in brew's node, which shadows the one from `n`), then `chezmoi apply ~/.config/nvim/lsp`. A brew or go server also goes into the `lsp-update` fish function, which updates them all. No mason, no nvim-lspconfig.
 - `brew bundle cleanup --force` is intentional: both machines run the exact same software, anything installed goes into the Brewfile first. Don't suggest a per-machine Brewfile or dropping `--force`.
 - Fish plugins are vendored fisher files (`fish_plugins` lists them). Install with `fisher install`, then `chezmoi add` the new files; after `fisher remove`, delete the plugin files from the repo too.
 

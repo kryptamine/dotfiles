@@ -1,0 +1,4 @@
+# Nothing is pinned: `lsp-update` moves every server to its latest version.
+package-lock=false
+fund=false
+audit=false

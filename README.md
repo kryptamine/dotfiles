@@ -56,7 +56,7 @@
    git config core.hooksPath .githooks
    ```
 
-7. Open `nvim`: `vim.pack` installs plugins on first launch at the revisions in `nvim-pack-lock.json`. Then run `:MasonToolsInstall` once to install LSP servers and formatters; mason doesn't install them on startup by itself.
+7. Open `nvim`: `vim.pack` installs plugins on first launch at the revisions in `nvim-pack-lock.json`. LSP servers and formatters are already installed by the Brewfile and, for the node-based ones, by `npm install` from `~/.local/share/nvim/lsp-servers/package.json` (needs node: `n lts`); `rust-analyzer` comes from `rustup component add rust-analyzer`, `clangd` from the Xcode command line tools.
 
 ## Day-to-day
 
@@ -81,6 +81,7 @@ On a new Mac, run `/claude-hud:setup` once in Claude Code to install the statusl
 
 - `z <dir>` jumps to a frecent directory, `zi` picks one with fzf
 - `Ctrl+R` history, `Ctrl+Alt+F` files, `Ctrl+Alt+L` git log, `Ctrl+Alt+S` git status, `Ctrl+Alt+P` processes, `Ctrl+V` variables
+- `lsp-update` updates every LSP server nvim uses: the brew and go ones, `rust-analyzer` through `rustup update`, and the node-based ones in `~/.local/share/nvim/lsp-servers`.
 - Abbreviations expand on space: `g` git, `gco` checkout, `gd` diff, `gp` push, `gl` pull, `gs` status, `lg` lazygit, `v` nvim, `cz` chezmoi
 
 ## Linting

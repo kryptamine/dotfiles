@@ -69,12 +69,11 @@ vim.opt.wildignore:append({ "*/node_modules/*" })
 -- ui2 keeps a message in the msg window for 4s by default
 vim.opt.messagesopt:append("timeout:3000")
 
--- What mason's setup() would do, without loading mason on startup. Skipped
--- when fish already put it on PATH.
-local mason_bin = vim.fs.joinpath(vim.fn.stdpath("data"), "mason", "bin")
-if not vim.tbl_contains(vim.split(vim.env.PATH, ":"), mason_bin) then
-	vim.env.PATH = mason_bin .. ":" .. vim.env.PATH
-end
+-- Node-based LSP servers and prettierd, installed from lsp-servers/package.json.
+-- Only nvim has them on PATH: the directory also holds the bins of every
+-- dependency.
+local node_bin = vim.fs.joinpath(vim.fn.stdpath("data"), "lsp-servers/node_modules/.bin")
+vim.env.PATH = node_bin .. ":" .. vim.env.PATH
 
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
