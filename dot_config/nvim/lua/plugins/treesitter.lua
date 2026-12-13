@@ -6,6 +6,7 @@ vim.pack.add({
 local parsers = {
 	"bash",
 	"c",
+	"cpp",
 	"html",
 	"lua",
 	"luadoc",
@@ -32,17 +33,19 @@ local parsers = {
 
 local ts = require("nvim-treesitter")
 local installed = ts.get_installed("parsers")
--- Queries are symlinks into the plugin dir, which dangle once it moves (as
--- after leaving lazy.nvim): the parser is still there but nothing highlights.
--- Such a language is reinstalled, its dead link removed first.
+-- Queries are symlinks into the plugin dir. One that dangles (the plugin dir
+-- moved, as after leaving lazy.nvim) or a real directory left by an older
+-- install (stale queries, cpp's without `inherits: c`) keeps the parser but
+-- breaks highlighting. Such a language is reinstalled, its queries removed first.
 local queries_dir = require("nvim-treesitter.config").get_install_dir("queries")
 local to_install, broken = {}, false
 for _, lang in ipairs(parsers) do
 	local queries = vim.fs.joinpath(queries_dir, lang)
+	local stat = vim.uv.fs_lstat(queries)
 	if not vim.tbl_contains(installed, lang) then
 		table.insert(to_install, lang)
-	elseif vim.fn.isdirectory(queries) == 0 then
-		os.remove(queries)
+	elseif not (stat and stat.type == "link" and vim.fn.isdirectory(queries) == 1) then
+		vim.fs.rm(queries, { recursive = true, force = true })
 		table.insert(to_install, lang)
 		broken = true
 	end
