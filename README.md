@@ -81,7 +81,7 @@ On a new Mac, run `/claude-hud:setup` once in Claude Code to install the statusl
 
 - `z <dir>` jumps to a frecent directory, `zi` picks one with fzf
 - `Ctrl+R` history, `Ctrl+Alt+F` files, `Ctrl+Alt+L` git log, `Ctrl+Alt+S` git status, `Ctrl+Alt+P` processes, `Ctrl+V` variables
-- `lsp-update` updates every LSP server nvim uses: the brew and go ones, `rust-analyzer` through `rustup update`, and the pins in `lsp-servers/package.json`, which it asks you to commit.
+- `lsp-update` updates every LSP server nvim uses: the brew and go ones, `rust-analyzer` through `rustup update`, and the node-based ones in `~/.local/share/nvim/lsp-servers`.
 - Abbreviations expand on space: `g` git, `gco` checkout, `gd` diff, `gp` push, `gl` pull, `gs` status, `lg` lazygit, `v` nvim, `cz` chezmoi
 
 ## Linting

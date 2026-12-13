@@ -1,5 +1,4 @@
-# Versions are pinned in package.json itself.
+# Nothing is pinned: `lsp-update` moves every server to its latest version.
 package-lock=false
-save-exact=true
 fund=false
 audit=false

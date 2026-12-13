@@ -3,8 +3,8 @@
 # package.json hash: {{ include "dot_local/share/nvim/lsp-servers/package.json" | sha256sum }}
 
 # Node-based LSP servers live in their own node_modules instead of npm's global
-# prefix: versions are pinned in the repo and nothing needs sudo. nvim puts its
-# .bin on PATH.
+# prefix: nothing needs sudo, and the fish function lsp-update can update them
+# all. nvim puts its .bin on PATH.
 dir="$HOME/.local/share/nvim/lsp-servers"
 
 if ! command -v npm >/dev/null; then
