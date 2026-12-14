@@ -1,7 +1,6 @@
--- Postal's plugin as `make install` put it, else the local checkout. Not a
--- git plugin, so it goes on 'runtimepath' directly instead of vim.pack.
-local installed = vim.fn.expand("~/.local/share/postal/nvim")
-local dir = vim.fn.isdirectory(installed) == 1 and installed or vim.fn.expand("~/Work/postal/nvim")
+-- Postal's plugin from the local checkout, its Lua in the repository's own
+-- lua/. Not installed by vim.pack, so it goes on 'runtimepath' directly.
+local dir = vim.fn.expand("~/Work/postal")
 
 if vim.fn.isdirectory(dir .. "/lua/postal") == 1 then
 	vim.opt.runtimepath:append(dir)
