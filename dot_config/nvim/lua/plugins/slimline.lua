@@ -31,13 +31,21 @@ local function directory(active)
 	if #parts == 0 then
 		return ""
 	end
-	return table.concat(parts, " ") .. "%#" .. (active and hls.base or hls.base_inactive) .. "#"
+	-- Padded by a space on each side like the built-in components, so the gaps
+	-- between components come out equal
+	return " " .. table.concat(parts, " ") .. " %#" .. (active and hls.base or hls.base_inactive) .. "#"
 end
 
 require("slimline").setup({
-	-- Flat colored text on the black background, no powerline blocks: the
-	-- same quiet look as the prompt and the sharp float borders
+	-- Flat colored text, no powerline blocks: the same quiet look as the
+	-- prompt and the sharp float borders
 	style = "fg",
+	-- The theme's statusline background (a shade off black) instead of
+	-- Normal, so the line doesn't merge with the buffer above it
+	hl = {
+		base = "StatusLine",
+		base_inactive = "StatusLine",
+	},
 	components = {
 		left = { "mode", directory, "git" },
 		center = {},
@@ -45,7 +53,8 @@ require("slimline").setup({
 		right = { "searchcount", "diagnostics", "filetype_lsp", "progress" },
 	},
 	spaces = {
-		components = "  ",
+		-- Each component pads itself by a space, so this makes a gap of three
+		components = " ",
 		left = " ",
 		right = " ",
 	},
