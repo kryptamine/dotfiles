@@ -3,7 +3,6 @@
   "description": "Node-based LSP servers and formatters for nvim, installed by run_onchange_after_install-lsp-servers.sh.tmpl",
   "dependencies": {
     "@fsouza/prettierd": "*",
-    "cssmodules-language-server": "*",
     "intelephense": "*",
     "typescript": ">=7",
     "vscode-langservers-extracted": "*"
