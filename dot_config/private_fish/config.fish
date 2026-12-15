@@ -12,10 +12,10 @@ set -gx FZF_DEFAULT_OPTS (string join ' ' -- \
     --cycle --layout=reverse --border=sharp --height=90% --info=inline-right \
     --input-border=bottom --highlight-line \
     --preview-window=wrap,border-sharp '--pointer=▌' '--marker=▌' \
-    --color=fg:#d2d2cc,bg:-1,hl:#efd45b,fg+:#ebebe6,bg+:#1e1e1e,hl+:#efd45b \
+    --color=fg:#d2d2cc,bg:-1,hl:#efd45b,fg+:#ebebe6,bg+:#282828,hl+:#efd45b \
     --color=info:#8c8c8c,prompt:#efd45b,pointer:#efd45b,marker:#8ac568 \
-    --color=spinner:#9e95c7,header:#9fb2d6,border:#555555,label:#8c8c8c \
-    --color=gutter:-1,separator:#555555,scrollbar:#555555,query:#d2d2cc)
+    --color=spinner:#9e95c7,header:#9fb2d6,border:#3a3a3a,label:#8c8c8c \
+    --color=gutter:-1,separator:#3a3a3a,scrollbar:#555555,query:#d2d2cc)
 
 # eza: colors come from theme.yml there. On macOS eza looks in
 # ~/Library/Application Support, not ~/.config, unless told where to look

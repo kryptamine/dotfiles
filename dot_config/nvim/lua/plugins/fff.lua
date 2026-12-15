@@ -12,6 +12,14 @@ require("fff").setup({
 	preview = {
 		enabled = false,
 	},
+	-- Same roles as the fzf-lua pickers: yellow title and matches, and their
+	-- current row
+	hl = {
+		title = "FloatTitle",
+		matched = "PmenuMatch",
+		grep_match = "PmenuMatch",
+		cursor = "FzfLuaCursorLine",
+	},
 })
 
 vim.keymap.set("n", "<leader><space>", function()
