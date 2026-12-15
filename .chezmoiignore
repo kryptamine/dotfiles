@@ -7,3 +7,4 @@ AGENTS.md
 CLAUDE.md
 .config/fish/conf.d/aikido.fish
 .config/fish/*.aikido-backup
+.gitconfig.local
