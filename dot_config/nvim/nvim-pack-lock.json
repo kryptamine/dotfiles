@@ -18,19 +18,19 @@
       "src": "https://github.com/kryptamine/doormat.nvim"
     },
     "fff.nvim": {
-      "rev": "da8cb34f65b434e052ba008011d550e750dbd044",
+      "rev": "3a8d621eaaa938c72724d9b9c280cf9bbb749c0b",
       "src": "https://github.com/dmtrKovalenko/fff.nvim"
     },
     "fzf-lua": {
-      "rev": "95fc5ce26f6be47d54817574589f91c3306dbbe2",
+      "rev": "eabc3960f3b6748f4d799ab7d5774538b5150f4c",
       "src": "https://github.com/ibhagwan/fzf-lua"
     },
     "gitsigns.nvim": {
-      "rev": "18afa45c4ca6dc8aaf6dacaca7559fc5c290cb48",
+      "rev": "af9d944f1975414b5642cc189fb80af65f04d547",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
     "gruber-darker-renaissance": {
-      "rev": "bc135c1fac516c051314120881f7a80999e156eb",
+      "rev": "9be0c3beedbc870bbcb280ca43fb4922eb94b05e",
       "src": "https://github.com/kryptamine/gruber-darker-renaissance"
     },
     "lazydev.nvim": {
