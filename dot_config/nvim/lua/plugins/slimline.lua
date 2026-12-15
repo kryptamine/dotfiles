@@ -36,9 +36,29 @@ local function directory(active)
 	return " " .. table.concat(parts, " ") .. " %#" .. (active and hls.base or hls.base_inactive) .. "#"
 end
 
+-- Attached LSP servers. The built-in filetype_lsp component can't drop the
+-- filetype, which is obvious from the code itself.
+local function lsp(active)
+	-- Function components have no trunc_width; same limit as filetype_lsp
+	if vim.o.columns < 95 then
+		return ""
+	end
+	local names = {}
+	for _, client in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
+		local name = client.name:gsub("language.server", "ls"):gsub("%%", "%%%%")
+		table.insert(names, name)
+	end
+	if #names == 0 then
+		return ""
+	end
+	local hls = require("slimline").highlights.hls
+	local text = "%#" .. hls.components.git.secondary.text .. "# " .. table.concat(names, ",")
+	return text .. " %#" .. (active and hls.base or hls.base_inactive) .. "#"
+end
+
 require("slimline").setup({
-	-- Flat colored text, no powerline blocks: the same quiet look as the
-	-- prompt and the sharp float borders
+	-- Flat colored text between two solid blocks in the mode color (mode and
+	-- progress, see configs) that anchor the edges of the line
 	style = "fg",
 	-- The theme's statusline background (a shade off black) instead of
 	-- Normal, so the line doesn't merge with the buffer above it
@@ -50,13 +70,14 @@ require("slimline").setup({
 		left = { "mode", directory, "git" },
 		center = {},
 		-- searchcount: with cmdheight=0 ui2 has nowhere to show [x/y]
-		right = { "searchcount", "diagnostics", "filetype_lsp", "progress" },
+		right = { "searchcount", "diagnostics", lsp, "progress" },
 	},
 	spaces = {
 		-- Each component pads itself by a space, so this makes a gap of three
 		components = " ",
-		left = " ",
-		right = " ",
+		-- The edge blocks touch the screen edges
+		left = "",
+		right = "",
 	},
 	sep = {
 		hide = {
@@ -70,6 +91,7 @@ require("slimline").setup({
 		-- The mode letter in a palette color per mode (StatusMode* groups in
 		-- colorscheme.lua); progress follows it
 		mode = {
+			style = "bg",
 			hl = {
 				normal = "StatusModeNormal",
 				insert = "StatusModeInsert",
@@ -78,6 +100,9 @@ require("slimline").setup({
 				command = "StatusModeCommand",
 				other = "StatusModeOther",
 			},
+		},
+		progress = {
+			style = "bg",
 		},
 	},
 })
