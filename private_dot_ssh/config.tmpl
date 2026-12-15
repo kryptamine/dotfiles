@@ -1,4 +1,4 @@
-{{- /* The GitHub key differs per laptop (personal id_rsa, work gh-enterprise), so it is a per-machine prompt. */ -}}
+{{- /* github.com uses a per-machine key (personal id_rsa, work gh-enterprise); github.com-personal is always the personal id_rsa. */ -}}
 Host github.com
     HostName github.com
     User git
@@ -8,5 +8,5 @@ Host github.com
 Host github.com-personal
     HostName github.com
     User git
-    IdentityFile {{ .githubkey }}
+    IdentityFile ~/.ssh/id_rsa
     IdentitiesOnly yes
