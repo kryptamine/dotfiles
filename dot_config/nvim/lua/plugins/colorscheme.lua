@@ -33,6 +33,8 @@ local opts = {
 		hl.StatusModeReplace = { fg = c.red }
 		hl.StatusModeCommand = { fg = c.niagara }
 		hl.StatusModeOther = { fg = c.brown }
+		-- The file's directory in the statusline, brightest text so it stands out
+		hl.StatusDirectory = { fg = c.fg1 }
 	end,
 }
 

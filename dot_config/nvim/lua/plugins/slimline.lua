@@ -15,7 +15,7 @@ local function directory(active)
 	local parts = {}
 	local dir = vim.fs.normalize(vim.fn.expand("%:.:h"))
 	if dir ~= "." then
-		table.insert(parts, "%#" .. colors.secondary.text .. "#" .. icons.folder .. dir:gsub("%%", "%%%%"))
+		table.insert(parts, "%#StatusDirectory#" .. icons.folder .. dir:gsub("%%", "%%%%"))
 	end
 	local flags = {}
 	if vim.bo.modified then
