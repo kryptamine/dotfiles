@@ -80,10 +80,30 @@ vim.g.maplocalleader = " "
 -- The mail ftplugin maps <LocalLeader>q to quoting, shadowing <leader>q.
 vim.g.no_mail_maps = 1
 
+-- Indexed by vim.diagnostic.severity
+local status_items = {
+	"%#DiagnosticError# ",
+	"%#DiagnosticWarn# ",
+	"%#DiagnosticInfo# ",
+	"%#DiagnosticHint# ",
+}
+
 vim.diagnostic.config({
 	signs = false,
 	underline = {
 		severity = vim.diagnostic.severity.ERROR,
+	},
+	-- vim.diagnostic.status(), shown in the statusline
+	status = {
+		format = function(counts)
+			local parts = {}
+			for severity, item in ipairs(status_items) do
+				if counts[severity] then
+					table.insert(parts, item .. counts[severity])
+				end
+			end
+			return table.concat(parts, "  ")
+		end,
 	},
 	float = {
 		source = "if_many",
