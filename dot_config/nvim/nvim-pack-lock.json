@@ -33,10 +33,6 @@
       "rev": "9be0c3beedbc870bbcb280ca43fb4922eb94b05e",
       "src": "https://github.com/kryptamine/gruber-darker-renaissance"
     },
-    "lazydev.nvim": {
-      "rev": "ff2cbcba459b637ec3fd165a2be59b7bbaeedf0d",
-      "src": "https://github.com/folke/lazydev.nvim"
-    },
     "leap.nvim": {
       "rev": "dbf9da73d1c70716a674fe3aafd1afa51a11bd23",
       "src": "https://codeberg.org/andyg/leap.nvim"
