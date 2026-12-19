@@ -8,6 +8,9 @@ return {
 	},
 	settings = {
 		Lua = {
+			-- Neovim's own API: the vim global and its types
+			runtime = { version = "LuaJIT" },
+			workspace = { library = { vim.env.VIMRUNTIME }, checkThirdParty = false },
 			completion = {
 				callSnippet = "Replace",
 			},
