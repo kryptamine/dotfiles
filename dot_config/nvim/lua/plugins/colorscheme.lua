@@ -25,16 +25,17 @@ local opts = {
 		-- the other pickers and shell fzf
 		hl.FzfLuaLivePrompt = { fg = c.fg }
 		hl.FzfLuaFzfQuery = { fg = c.fg }
-		-- Statusline mode colors (slimline.lua): yellow like the prompt's ❯,
-		-- insert green, visual wisteria, replace red, command niagara
-		hl.StatusModeNormal = { fg = c.yellow }
-		hl.StatusModeInsert = { fg = c.green }
-		hl.StatusModeVisual = { fg = c.wisteria }
-		hl.StatusModeReplace = { fg = c.red }
-		hl.StatusModeCommand = { fg = c.niagara }
-		hl.StatusModeOther = { fg = c.brown }
+		-- Statusline mode colors (config/statusline.lua): yellow like the
+		-- prompt's ❯, insert green, visual wisteria, replace red, command niagara
+		hl.StatusModeNormal = { fg = c.bg_statusline, bg = c.yellow }
+		hl.StatusModeInsert = { fg = c.bg_statusline, bg = c.green }
+		hl.StatusModeVisual = { fg = c.bg_statusline, bg = c.wisteria }
+		hl.StatusModeReplace = { fg = c.bg_statusline, bg = c.red }
+		hl.StatusModeCommand = { fg = c.bg_statusline, bg = c.niagara }
+		hl.StatusModeOther = { fg = c.bg_statusline, bg = c.brown }
 		-- The file's directory in the statusline, brightest text so it stands out
 		hl.StatusDirectory = { fg = c.fg1 }
+		hl.StatusText = { fg = c.fg }
 	end,
 }
 

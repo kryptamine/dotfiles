@@ -66,10 +66,6 @@
     "quicker.nvim": {
       "rev": "1f2d24cba52d2cd6ab48a99a8a62df7e67a9cb69",
       "src": "https://github.com/stevearc/quicker.nvim"
-    },
-    "slimline.nvim": {
-      "rev": "6c91c731863f47636c6ae0f00774ea6c2c90cb4b",
-      "src": "https://github.com/sschleemilch/slimline.nvim"
     }
   }
 }
