@@ -33,8 +33,8 @@ local opts = {
 		hl.StatusModeReplace = { fg = c.bg_statusline, bg = c.red }
 		hl.StatusModeCommand = { fg = c.bg_statusline, bg = c.niagara }
 		hl.StatusModeOther = { fg = c.bg_statusline, bg = c.brown }
-		-- The file's directory in the statusline, brightest text so it stands out
-		hl.StatusDirectory = { fg = c.fg1 }
+		-- The file's directory in the statusline, niagara as in eza and starship
+		hl.StatusDirectory = { fg = c.niagara }
 		hl.StatusText = { fg = c.fg }
 	end,
 }
