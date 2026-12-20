@@ -66,6 +66,8 @@ window-padding-color = extend
 window-save-state = always
 quit-after-last-window-closed = true
 resize-overlay = never
+# The system scrollbar would show up inside the borderless window
+scrollbar = never
 # Dim the split that doesn't have focus
 unfocused-split-opacity = 0.85
 unfocused-split-fill = #000000
