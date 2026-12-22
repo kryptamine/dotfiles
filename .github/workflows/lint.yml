@@ -7,9 +7,11 @@ on:
 
 jobs:
   lint:
-    # macOS so fish_indent, stylua and shellcheck come from Homebrew, same as locally
-    runs-on: macos-latest
+    # Linux, since macOS runners can be out of capacity for hours. The image ships
+    # Homebrew off PATH, so the linters are the same versions as locally
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - run: echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
       - run: brew install fish stylua shellcheck
       - run: .githooks/pre-commit
