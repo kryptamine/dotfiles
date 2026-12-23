@@ -11,6 +11,7 @@
 - **ghostty** terminal
 - **herdr** agent multiplexer
 - **lazygit**, **gh** CLI
+- **yazi** file manager
 - **kanata** key remaps
 - **starship** prompt
 - **wallpaper**, set on every display by a `run_onchange` script
