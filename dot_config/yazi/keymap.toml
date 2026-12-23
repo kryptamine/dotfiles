@@ -1,0 +1,24 @@
+[[mgr.prepend_keymap]]
+on = "l"
+run = "plugin smart-enter"
+desc = "Enter the directory, or open the file"
+
+[[mgr.prepend_keymap]]
+on = ["g", "r"]
+run = 'shell -- root=$(git rev-parse --show-toplevel) && ya emit cd "$root"'
+desc = "Go to the git root"
+
+[[mgr.prepend_keymap]]
+on = "!"
+run = 'shell "$SHELL" --block'
+desc = "Open a shell here"
+
+[[mgr.prepend_keymap]]
+on = "<C-p>"
+run = "shell -- qlmanage -p %s"
+desc = "Quick Look"
+
+[[mgr.prepend_keymap]]
+on = "T"
+run = "plugin toggle-pane max-preview"
+desc = "Maximize or restore the preview"

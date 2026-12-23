@@ -1,0 +1,14 @@
+# Code previews use the flavor's tmtheme.xml, a link to bat's theme
+[flavor]
+dark = "gruber-darker-renaissance"
+light = "gruber-darker-renaissance"
+
+# git.yazi, the same colors as [color "status"] in the gitconfig
+[git]
+untracked = { fg = "#8c8c8c" }
+unstaged = { fg = "#efd45b" }
+staged = { fg = "#8ac568" }
+added = { fg = "#8ac568" }
+deleted = { fg = "#d64c4b" }
+updated = { fg = "#cc8c3c" }
+ignored = { fg = "#555555" }
