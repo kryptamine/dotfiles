@@ -1,8 +1,8 @@
 [mgr]
 # Half the width goes to the preview
 ratio = [1, 3, 4]
-# Hidden files and natural order, as in oil.nvim
-show_hidden = true
+# Hidden files off by default, "." toggles them. Natural order, as in oil.nvim
+show_hidden = false
 sort_by = "natural"
 linemode = "size"
 scrolloff = 8

@@ -30,7 +30,7 @@
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
     "gruber-darker-renaissance": {
-      "rev": "9be0c3beedbc870bbcb280ca43fb4922eb94b05e",
+      "rev": "3c4baa7ba3f2ade3d79b47287293f4d7e0acbea2",
       "src": "https://github.com/kryptamine/gruber-darker-renaissance"
     },
     "leap.nvim": {
@@ -46,7 +46,7 @@
       "src": "https://github.com/kylechui/nvim-surround"
     },
     "nvim-treesitter": {
-      "rev": "3fd62232102afa011518bf01a2751a2019e13307",
+      "rev": "bd2f04e914c14758628908b07439165861055615",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
